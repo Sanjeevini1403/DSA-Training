@@ -1,0 +1,21 @@
+#include <iostream>
+#include "BinaryTreeNode.h"
+using namespace std;
+void print(BinaryTreeNode* root){
+    if(root == NULL) return;
+    cout << "root's -> data: " << root -> data << endl;
+    if(root -> left){
+        cout << "root's left: " <<  root -> left -> data << endl;
+    }
+    if(root -> right){
+        cout << "root's right: " << root -> right -> data << endl;
+    }
+}
+int main(){
+    BinaryTreeNode* root = new BinaryTreeNode(10);
+    BinaryTreeNode* leftChild = new BinaryTreeNode(20);
+    BinaryTreeNode* rightChild = new BinaryTreeNode(30);
+    root -> left = leftChild;
+    root -> right = rightChild;
+    print(root);
+}
